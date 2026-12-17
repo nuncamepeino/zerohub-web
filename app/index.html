@@ -15,9 +15,18 @@ p{color:#B2C1BA;margin:0}</style>
 </head>
 <body>
 <img src="../img/lince.png" alt="">
-<p>Descargando la app de ZeroHub…</p>
-<a class="b" href="https://fold3-enlaces.tailf9b53d.ts.net:10000/apk">Descargar la app</a>
-<p style="font-size:14px">Si no empieza sola, pulsa el botón. Es para Android.</p>
-<script>location.replace('https://fold3-enlaces.tailf9b53d.ts.net:10000/apk');</script>
+<p data-t="0">Descargando la app de ZeroHub…</p>
+<a class="b" data-t="1" href="https://fold3-enlaces.tailf9b53d.ts.net:10000/apk">Descargar la app</a>
+<p style="font-size:14px" data-t="2">Si no empieza sola, pulsa el botón. Es para Android 8.0 o superior.</p>
+<script>
+/* el idioma: el elegido en la web (zhIdi) o el del navegador; traducido a mano, como generar.py */
+(function(){var T={en:['Downloading the ZeroHub app…','Download the app','If it does not start by itself, tap the button. It is for Android 8.0 or later.'],
+fr:["Téléchargement de l'appli ZeroHub…","Télécharger l'appli","Si le téléchargement ne démarre pas, touchez le bouton. Pour Android 8.0 ou plus récent."],
+it:["Download dell'app ZeroHub…","Scarica l'app","Se non parte da solo, tocca il pulsante. È per Android 8.0 o superiore."],
+de:['Die ZeroHub-App wird heruntergeladen…','App herunterladen','Wenn es nicht von selbst startet, tippe auf die Taste. Für Android 8.0 oder neuer.']};
+var l='es';try{l=localStorage.getItem('zhIdi')||((navigator.languages&&navigator.languages[0])||navigator.language||'es').slice(0,2).toLowerCase();}catch(e){}
+var t=T[l];if(t){document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[+e.getAttribute('data-t')];});}})();
+location.replace('https://fold3-enlaces.tailf9b53d.ts.net:10000/apk');
+</script>
 </body>
 </html>

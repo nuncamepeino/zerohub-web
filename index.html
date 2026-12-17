@@ -7,6 +7,21 @@
 <meta name="description" content="ZeroHub se enchufa a tu moto eléctrica Zero y te enseña en el móvil la batería de verdad, con cuánto llegas y por dónde ir.">
 <meta name="theme-color" content="#0E1714">
 <link rel="icon" href="img/lince.png">
+<link rel="alternate" hreflang="es" href="https://zerohub.es/">
+<link rel="alternate" hreflang="en" href="https://zerohub.es/en/">
+<link rel="alternate" hreflang="fr" href="https://zerohub.es/fr/">
+<link rel="alternate" hreflang="it" href="https://zerohub.es/it/">
+<link rel="alternate" hreflang="de" href="https://zerohub.es/de/">
+<link rel="alternate" hreflang="x-default" href="https://zerohub.es/en/">
+<!-- IDIOMAS: este fichero es el ESPAÑOL y la fuente. Las demás (en/, fr/, it/, de/) las saca generar.py con
+     i18n/<idioma>.json (textos a mano). Un texto nuevo: escríbelo aquí, añade su traducción a los cuatro .json y
+     `py generar.py` (avisa de lo que quede sin traducir). Lo que pinta el guion va dentro de T("…"). -->
+<script>
+/* Primera visita a la portada en español con el navegador en otro idioma: a su versión (una vez; lo elegido manda) */
+(function(){try{var e=localStorage.getItem('zhIdi');if(e||location.pathname!=='/'||/zerohub\.es/.test(document.referrer))return;
+var l=((navigator.languages&&navigator.languages[0])||navigator.language||'es').slice(0,2).toLowerCase();
+if(['es','ca','gl','eu'].indexOf(l)<0)location.replace('/'+(['en','fr','it','de'].indexOf(l)<0?'en':l)+'/');}catch(x){}})();
+</script>
 <!-- Web pública de ZeroHub (zerohub.es). MUESTRA 2026-12-17. Sin nada de fuera: ni fuentes, ni analítica, ni cookies.
      Colores = DESIGN.md. Excepción pedida por Rubén para ESTA web: animaciones y transiciones «chulas, estilo motero».
      Las pantallas de los móviles son dibujos de la app (HTML), no capturas: los datos son de ejemplo. -->
@@ -37,7 +52,33 @@ nav a:hover{color:var(--tx);background:var(--tile)}
 .btn.ton{background:var(--ton);color:var(--onton)}
 .btn.peq{min-height:44px;padding:0 18px;font-size:15px}
 .btn svg{width:22px;height:22px;flex:none}
-@media(max-width:820px){nav{display:none}header .btn.peq{margin-left:auto}}
+@media(max-width:820px){nav{display:none}.idi{margin-left:auto}}
+/* idioma */
+.idi{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--bd);background:var(--tile);color:var(--tx);font:600 15px system-ui;cursor:pointer}
+@media(max-width:400px){header .btn.peq{padding:0 12px}}
+/* con qué ZeroHub va cada cosa */
+.etqs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.etq{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;border:1.5px solid var(--bd);color:var(--dim);font:700 13px system-ui}
+.etq.z2{border-color:var(--pri);color:var(--pri)}
+.etq.z3{border-color:var(--info);color:var(--info)}
+.ojo{margin-top:18px;background:var(--card);border-left:4px solid var(--warn);border-radius:12px;padding:12px 16px;color:var(--dim);font-size:15px}
+.ojo b{color:var(--tx)}
+/* la tabla de los dos */
+.tabla{width:100%;border-collapse:separate;border-spacing:0;margin-top:28px;background:var(--card);border-radius:18px;overflow:hidden;font-size:15px}
+.tabla th,.tabla td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--bd)}
+.tabla tr:last-child td{border-bottom:0}
+.tabla thead th{font:italic 900 20px system-ui;background:var(--tile)}
+.tabla thead th.z2{color:var(--pri)}.tabla thead th.z3{color:var(--info)}
+.tabla tbody th{font-weight:600;color:var(--tx);width:34%}
+.tabla td{color:var(--dim)}
+.tabla .si{color:var(--ok);font-weight:700}.tabla .no{color:var(--mut)}
+@media(max-width:600px){.tabla{font-size:14px}.tabla th,.tabla td{padding:10px 8px}.tabla thead th{font-size:16px}}
+/* ZeroHub3: carga e inclinación */
+.incl{position:relative;height:120px;margin-top:6px}
+.incl svg{width:100%;height:100%}
+.incl .moto3{transform-origin:140px 104px;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.hist{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);padding:8px 0;border-bottom:1px solid var(--bd)}
+.hist:last-child{border-bottom:0}.hist b{color:var(--tx);font-weight:600}
 
 /* ---------- portada ---------- */
 .portada{position:relative;overflow:hidden;padding:56px 0 40px;border-bottom:1px solid var(--bd)}
@@ -378,6 +419,9 @@ footer p{flex-basis:100%;margin:8px 0 0}
    <a href="#preguntas">Preguntas</a>
    <a href="#comunidad">Comunidad</a>
   </nav>
+  <select class="idi" aria-label="Idioma" data-idi>
+   <option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="de">DE</option>
+  </select>
   <a class="btn pri peq" href="https://t.me/ZeroHubTiendaBot" target="_blank" rel="noopener">Pedir el mío</a>
  </div>
 </header>
@@ -395,7 +439,7 @@ footer p{flex-basis:100%;margin:8px 0 0}
     <a class="btn pri" href="https://t.me/ZeroHubTiendaBot" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Pedir un ZeroHub</a>
     <a class="btn ton" href="/app"><svg><use href="#i-bajar"/></svg>Descargar la app</a>
    </div>
-   <div class="nota">La app es para Android y gratis. Los pedidos, por nuestro bot de Telegram.</div>
+   <div class="nota">La app es gratis, para Android 8.0 o superior. Con un iPhone, el ZeroHub se usa por WiFi desde el navegador. Los pedidos, por nuestro bot de Telegram.</div>
   </div>
 
   <!-- móvil 1: conectar e inicio -->
@@ -437,15 +481,17 @@ footer p{flex-basis:100%;margin:8px 0 0}
  <div class="ancho">
   <span class="kicker revela"><span>Qué hace</span></span>
   <h2 class="revela">Todo lo de tu moto,<br>en tu bolsillo.</h2>
-  <p class="sub revela">Así se ve la app. Las pantallas que se mueven aquí abajo son dibujos de la app de verdad, con datos de ejemplo.</p>
+  <p class="sub revela">Hay dos ZeroHub y no hacen lo mismo: el ZeroHub2 lee muchas más cosas de su moto que el ZeroHub3. Cada apartado dice con cuál va. Las pantallas que se mueven son dibujos de la app de verdad, con datos de ejemplo.</p>
 
   <!-- 01 menú -->
   <div class="func revela" id="f1">
    <div class="txt">
     <div class="n">01</div>
+    <div class="etqs"><span class="etq">ZeroHub2 y ZeroHub3</span></div>
     <h3>Un menú que se pone solo en su sitio.</h3>
     <p>Cada cosa tiene un único sitio y lo que estás viendo va marcado en lima. Se entiende de un vistazo, con guantes y con sol.</p>
-    <ul><li>El mismo menú por Bluetooth, por WiFi y en el Mapa.</li><li>Botones grandes, pensados para usar junto a la moto.</li><li>Tema oscuro y color a tu gusto.</li></ul>
+    <ul><li>El mismo menú por Bluetooth, por WiFi y en el Mapa.</li><li>Botones grandes, pensados para usar junto a la moto.</li><li>En español, inglés, francés, italiano y alemán.</li></ul>
+    <p class="mut" style="font-size:14px;margin-top:14px">En el ejemplo, un ZeroHub2. El ZeroHub3 tiene sus propias páginas.</p>
    </div>
    <div class="tel" id="m2"><div class="pant">
     <div class="barra"><span>10:44</span><span>5G ▮▮▮</span></div>
@@ -488,9 +534,10 @@ footer p{flex-basis:100%;margin:8px 0 0}
   <div class="func revela" id="f2">
    <div class="txt">
     <div class="n">02</div>
-    <h3>La batería, como es de verdad.</h3>
-    <p>El porcentaje de la moto es una estimación. ZeroHub mide lo que entra y lo que sale, aprende tu batería y te dice cuánta te queda de verdad.</p>
-    <ul><li>Salud y capacidad medidas, no las de catálogo.</li><li>Las celdas una a una: ves la más baja antes de que te deje tirado.</li><li>La frenada que recupera, en azul y en directo.</li><li>Presión y temperatura de los neumáticos.</li></ul>
+    <div class="etqs"><span class="etq z2">Solo ZeroHub2</span></div>
+    <h3>ZeroHub2: tu moto en directo, a fondo.</h3>
+    <p>El ZeroHub2 lee casi todo lo que pasa dentro de una Zero Gen2 y te lo enseña al momento. Además mide lo que entra y lo que sale de la batería, la aprende y te dice cuánta te queda de verdad.</p>
+    <ul><li>Velocidad, potencia y la frenada que recupera, al instante.</li><li>Las 28 celdas de la batería, una a una (con licencia): ves la más baja antes de que te deje tirado.</li><li>Salud y capacidad medidas, no las de catálogo.</li><li>Perfiles de conducción: hasta 20, y los cambias sobre la marcha.</li><li>Presión y temperatura de los neumáticos (los sensores van aparte).</li></ul>
    </div>
    <div class="tel" id="m3"><div class="pant">
     <div class="barra"><span>10:51</span><span>5G ▮▮▮</span></div>
@@ -513,10 +560,47 @@ footer p{flex-basis:100%;margin:8px 0 0}
    </div></div>
   </div>
 
+  <!-- 03 ZeroHub3 (Sergio, 2026-12-17: que los del ZH3 no crean que verán las celdas una a una ni la velocidad al instante) -->
+  <div class="func revela" id="f6">
+   <div class="txt">
+    <div class="n">03</div>
+    <div class="etqs"><span class="etq z3">Solo ZeroHub3</span></div>
+    <h3>ZeroHub3: lo esencial de tu Zero Gen3, y su carga.</h3>
+    <p>El ZeroHub3 enseña menos cosas que el ZeroHub2, pero las que importan para el día a día: cómo está la batería, cómo carga y cómo han ido tus viajes. Y trae cosas propias.</p>
+    <ul><li>La carga: si va bien, a qué potencia, y el historial de cargas.</li><li>La celda más baja y la diferencia entre celdas.</li><li>La inclinación de la moto en tiempo real.</li><li>Gráficas en vivo y análisis de tus viajes.</li><li>Al aparcar se conecta solo a la WiFi de casa.</li><li>ABRP incluido.</li></ul>
+    <div class="ojo"><b>Lo que el ZeroHub3 no enseña:</b> la velocidad al instante ni las celdas una a una. Eso solo lo da el ZeroHub2.</div>
+   </div>
+   <div class="tel" id="m6"><div class="pant">
+    <div class="barra"><span>21:02</span><span>5G ▮▮▮</span></div>
+    <div class="esc on" data-n="carga">
+     <div class="cabapp"><span class="ico"><svg><use href="#i-menu"/></svg></span><span class="t">Carga</span><img src="img/lince.png" alt=""></div>
+     <div class="tarj"><div class="est"><i class="punto late"></i>Cargando bien · <span class="num">6,6 kW</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:6px"><div class="dato"><span data-c="c3">54</span><small>%</small></div><div class="dim num" style="font-size:13px">Termina a las 22:10</div></div>
+      <div class="barrita"><i data-b="c3"></i></div></div>
+     <div class="tarj"><div class="fila">Celdas</div>
+      <div style="display:flex;gap:18px;margin-top:6px"><div><div class="dato" style="font-size:26px">3,95<small>V</small></div><div class="mut" style="font-size:12px">La más baja</div></div>
+      <div><div class="dato" style="font-size:26px">12<small>mV</small></div><div class="mut" style="font-size:12px">Diferencia entre celdas</div></div></div></div>
+     <div class="tarj"><div class="fila">Últimas cargas</div>
+      <div class="hist"><span>Ayer</span><b class="num">22 → 100 %</b><span class="num">3 h 10 min</span></div>
+      <div class="hist"><span>Domingo</span><b class="num">41 → 90 %</b><span class="num">48 min</span></div>
+      <div class="hist"><span>Viernes</span><b class="num">35 → 100 %</b><span class="num">2 h 40 min</span></div></div>
+    </div>
+    <div class="esc" data-n="marcha">
+     <div class="cabapp"><span class="ico"><svg><use href="#i-menu"/></svg></span><span class="t">Gráficas</span><img src="img/lince.png" alt=""></div>
+     <div class="tarj"><div class="fila">Inclinación</div>
+      <div class="incl"><svg viewBox="0 0 280 120"><line x1="20" y1="104" x2="260" y2="104" stroke="#2B3E37" stroke-width="3" stroke-linecap="round"/>
+       <g class="moto3" data-incl><line x1="140" y1="104" x2="140" y2="22" stroke="#7CC4FF" stroke-width="4" stroke-linecap="round"/><circle cx="140" cy="18" r="9" fill="#7CC4FF"/></g></svg></div>
+      <div style="text-align:center"><span class="dato" data-incl-n>0°</span></div></div>
+     <div class="tarj"><div class="est"><i class="punto"></i>Batería · <span class="num" data-c="soc6">71</span> %</div><div class="dim num" style="margin-top:6px">Batería a 24 °C</div></div>
+    </div>
+   </div></div>
+  </div>
+
   <!-- 03 mapa + roadbook -->
   <div class="func revela" id="f3">
    <div class="txt">
-    <div class="n">03</div>
+    <div class="n">04</div>
+    <div class="etqs"><span class="etq">La app, con los dos</span></div>
     <h3>El Mapa sabe con cuánto llegas. Y se vuelve roadbook.</h3>
     <p>Planifica con tu consumo real: aprende cómo gastas en las cuestas, con frío o con viento, y te dice con qué porcentaje llegas y dónde cargar. Al navegar, si quieres, la pantalla se convierte en un roadbook de rally.</p>
     <ul><li>«% al llegar», que se corrige mientras ruedas.</li><li>Cargadores de toda Europa y paradas de carga en la ruta.</li><li>Radares de tu sentido, según la ley de cada país.</li><li>Roadbook con viñetas, tulipas y rumbo, en papel de día y oscuro de noche.</li><li>Sigue funcionando con la pantalla apagada.</li></ul>
@@ -566,28 +650,29 @@ footer p{flex-basis:100%;margin:8px 0 0}
   <!-- 04 widget -->
   <div class="func revela" id="f4">
    <div class="txt">
-    <div class="n">04</div>
+    <div class="n">05</div>
+    <div class="etqs"><span class="etq z3">Mi Zero: se activa con un ZeroHub3</span></div>
     <h3>Tu moto, desde el escritorio del móvil.</h3>
-    <p>Sin abrir la app: dónde está aparcada, cómo va la carga y cuándo termina. Y te avisa de lo que importa.</p>
+    <p>Sin abrir la app: dónde está aparcada, cómo va la carga y cuándo termina. Y te avisa de lo que importa. Es «Mi Zero», con tu cuenta de la app oficial de Zero: con un ZeroHub3 en esa moto se activa; sin él, tienes un mes de prueba.</p>
     <ul><li>Widget con el mapa de dónde está la moto.</li><li>Aviso cada 10 % de carga y cuando termina.</li><li>«Te has dejado la llave puesta».</li><li>Varias motos en el mismo móvil.</li></ul>
    </div>
    <div class="tel" id="m5"><div class="pant">
     <div class="barra"><span>19:12</span><span>5G ▮▮▮</span></div>
     <div class="esc on escr">
-     <div class="reloj">19:12</div><div class="fecha">martes, 17 de diciembre</div>
+     <div class="reloj">19:12</div><div class="fecha">jueves, 17 de diciembre</div>
      <div class="widget">
       <div class="mini"><svg viewBox="0 0 276 110" preserveAspectRatio="xMidYMid slice"><path class="calle gorda" d="M-5 70 C80 60 160 90 290 50"/><path class="calle" d="M60 -5 L80 120"/><path class="calle" d="M200 -5 C190 50 220 80 210 120"/><path class="calle" d="M-5 25 L290 35"/>
        <g transform="translate(140 62)"><circle r="16" fill="rgba(196,243,111,.18)"><animate attributeName="r" values="10;20;10" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="#C4F36F" stroke="#0E1714" stroke-width="2.5"/></g></svg></div>
       <div class="cuerpo">
        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="fila">Mi DSR</span><span class="mut" style="font-size:12px">hace 1 min</span></div>
        <div class="carga" style="margin-top:8px"><svg class="rayo"><use href="#i-rayo"/></svg>
-        <div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dato" style="font-size:28px"><span data-c="carga">64</span><small>%</small></span><span class="dim num" style="font-size:13px">Termina a las 20:05</span></div>
+        <div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dato" style="font-size:28px"><span data-c="carga">64</span><small>%</small></span><span class="dim num" style="font-size:13px">Termina a las 21:05</span></div>
         <div class="barrita"><i data-b="carga"></i></div></div></div>
        <div class="dim num" style="font-size:12px;margin-top:8px">Cargando a 3,3 kW · +19 % por hora</div>
       </div>
      </div>
      <div class="iconos"><div><img src="img/lince.png" alt=""></div><div><svg><use href="#i-mapa"/></svg></div><div><svg><use href="#i-tg"/></svg></div><div><svg><use href="#i-ajus"/></svg></div></div>
-     <div class="noti" data-noti><img src="img/lince.png" alt=""><div><small data-nh>ahora</small><b data-nt>Mi DSR, al 80 %</b><span data-nx>Sigue cargando. Termina a las 20:05.</span></div></div>
+     <div class="noti" data-noti><img src="img/lince.png" alt=""><div><small data-nh>ahora</small><b data-nt>Mi DSR, al 80 %</b><span data-nx>Sigue cargando. Termina a las 21:05.</span></div></div>
     </div>
    </div></div>
   </div>
@@ -614,6 +699,29 @@ footer p{flex-basis:100%;margin:8px 0 0}
     <div class="pistas"><b>¿No sabes el año de modelo?</b> Mira el enchufe: si lleva el de coche eléctrico (tipo 2), es Gen3. O la 4.ª letra del número de bastidor (VIN): S o X es Gen2; Z o D es Gen3.</div>
    </div>
   </div>
+
+  <h3 class="revela" id="diferencias" style="font:italic 900 30px/1.1 system-ui;margin:64px 0 6px">Lo que hace cada uno.</h3>
+  <p class="sub revela">No hacen lo mismo: el ZeroHub2 lee muchas más cosas de su moto. Las Zero de 2013 o anteriores no valen para ninguno.</p>
+  <div class="revela" style="overflow-x:auto">
+  <table class="tabla">
+   <thead><tr><th></th><th class="z2">ZeroHub2</th><th class="z3">ZeroHub3</th></tr></thead>
+   <tbody>
+    <tr><th>Velocidad, potencia y frenada, al instante</th><td class="si">Sí</td><td class="no">No</td></tr>
+    <tr><th>Celdas de la batería</th><td>Las 28, una a una (con licencia)</td><td>La más baja y la diferencia entre celdas</td></tr>
+    <tr><th>Perfiles de conducción</th><td>Hasta 20</td><td class="no">No</td></tr>
+    <tr><th>Más potencia (Boost)</th><td>Sí, solo para circuito</td><td class="no">No</td></tr>
+    <tr><th>Baterías extra (Power Tank)</th><td>Hasta dos (licencia PT)</td><td>Ve la segunda batería de Zero si la lleva</td></tr>
+    <tr><th>Carga</th><td class="si">Sí</td><td>Sí, con historial de cargas</td></tr>
+    <tr><th>Inclinación</th><td class="no">No</td><td class="si">Sí</td></tr>
+    <tr><th>WiFi de casa automática</th><td class="no">No</td><td class="si">Sí</td></tr>
+    <tr><th>Neumáticos (TPMS, sensores aparte)</th><td class="si">Sí</td><td class="si">Sí</td></tr>
+    <tr><th>ABRP</th><td>Con licencia</td><td>Incluido</td></tr>
+    <tr><th>La app, el Mapa y la navegación</th><td class="si">Sí</td><td class="si">Sí</td></tr>
+    <tr><th>Dónde se enchufa</th><td>Al conector de diagnóstico, bajo el asiento</td><td>Al conector de diagnóstico, en el hueco del depósito o por dentro del lateral izquierdo, según el modelo</td></tr>
+    <tr><th>De dónde saca la corriente</th><td>De la propia moto</td><td>Por USB: de las tomas de la moto o de un powerbank</td></tr>
+   </tbody>
+  </table>
+  </div>
  </div>
 </section>
 
@@ -624,7 +732,7 @@ footer p{flex-basis:100%;margin:8px 0 0}
   <h2 class="revela">De la caja a la carretera.</h2>
   <div class="pasos">
    <div class="paso revela"><div class="g">1</div><h4>Pídelo</h4><p>Escribe a nuestro bot de Telegram: te ayuda a elegir y apunta tu pedido.</p></div>
-   <div class="paso revela"><div class="g">2</div><h4>Enchúfalo</h4><p>Lo pones tú, sin cortar cables. En las Gen2 va al conector de diagnóstico que hay bajo el asiento.</p></div>
+   <div class="paso revela"><div class="g">2</div><h4>Enchúfalo</h4><p>Lo pones tú, sin cortar cables, en el conector de diagnóstico. El ZeroHub2, bajo el asiento. El ZeroHub3, en el hueco del depósito o por dentro del lateral izquierdo, y se alimenta por USB.</p></div>
    <div class="paso revela"><div class="g">3</div><h4>Abre la app</h4><p>Descarga la app, enciende la moto y acércate: la app encuentra tu ZeroHub sola.</p></div>
   </div>
  </div>
@@ -637,8 +745,10 @@ footer p{flex-basis:100%;margin:8px 0 0}
   <h2 class="revela">Lo que suele preguntar la gente.</h2>
   <div class="faq revela">
    <details><summary>¿Tengo que llevar el móvil encima?</summary><div class="r">No. ZeroHub trabaja solo aunque no tengas la app abierta y guarda lo que pasa para que lo veas después. El móvil hace falta para ver los datos y para el Mapa.</div></details>
-   <details><summary>¿Funciona por Bluetooth o por WiFi?</summary><div class="r">Por los dos. Por Bluetooth la app se conecta sola al acercarte, también en marcha. Por WiFi puedes abrirlo desde cualquier navegador.</div></details>
-   <details><summary>¿Gasta mucha batería de la moto?</summary><div class="r">Muy poca. Es un aparato pequeño que se alimenta de la propia moto.</div></details>
+   <details><summary>¿El ZeroHub3 enseña lo mismo que el ZeroHub2?</summary><div class="r">No. El ZeroHub2 lee muchas más cosas de su moto: por ejemplo, la velocidad al instante y las 28 celdas una a una. El ZeroHub3 enseña la batería, la celda más baja y la diferencia entre celdas, la carga con su historial y la inclinación. Lo tienes en la tabla <a href="#diferencias">«Lo que hace cada uno»</a>.</div></details>
+   <details><summary>¿Funciona por Bluetooth o por WiFi?</summary><div class="r">Por los dos. Por Bluetooth la app se conecta sola al acercarte, también en marcha. Por WiFi puedes abrirlo desde el navegador de cualquier móvil, tableta u ordenador.</div></details>
+   <details><summary>¿Funciona con iPhone?</summary><div class="r">La app es para Android (8.0 o superior). Con un iPhone, el ZeroHub se usa por WiFi, entrando en su página desde el navegador.</div></details>
+   <details><summary>¿Gasta mucha batería de la moto?</summary><div class="r">Muy poca. El ZeroHub2 se alimenta de la propia moto; el ZeroHub3, por USB, de las tomas de la moto o de un powerbank.</div></details>
    <details><summary>¿Sale la posición de mi moto a internet?</summary><div class="r">No, salvo que tú lo aceptes. En la app decides qué compartes y puedes cambiarlo cuando quieras. Las opciones vienen sin marcar.</div></details>
    <details><summary>¿Es de Zero Motorcycles?</summary><div class="r">No. ZeroHub es un proyecto independiente, hecho por moteros con Zero, para moteros con Zero.</div></details>
    <details><summary>¿Cuánto cuesta?</summary><div class="r">Depende de tu moto y de lo que quieras. Pregunta al <a href="https://t.me/ZeroHubTiendaBot" target="_blank" rel="noopener">bot de la tienda</a> y te lo dice al momento.</div></details>
@@ -654,7 +764,7 @@ footer p{flex-basis:100%;margin:8px 0 0}
   <div class="tarjs">
    <a class="tk revela" href="https://t.me/zero_hub_obd" target="_blank" rel="noopener"><svg><use href="#i-gente"/></svg><b>Grupo de Telegram</b><span>Moteros con Zero, dudas, rutas y novedades.</span><em>Entrar al grupo →</em></a>
    <a class="tk revela" href="https://t.me/ZeroHubTiendaBot" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><b>Tienda</b><span>Nuestro bot te ayuda a elegir y recoge tu pedido.</span><em>Hablar con el bot →</em></a>
-   <a class="tk revela" href="/app"><svg><use href="#i-bajar"/></svg><b>La app</b><span>Gratis, para Android. Pruébala sin moto con el modo demo.</span><em>Descargar →</em></a>
+   <a class="tk revela" href="/app"><svg><use href="#i-bajar"/></svg><b>La app</b><span>Gratis, para Android 8.0 o superior. Pruébala sin moto con el modo demo.</span><em>Descargar →</em></a>
    <a class="tk revela" href="https://buymeacoffee.com/zerohub" target="_blank" rel="noopener"><svg><use href="#i-cafe"/></svg><b>Apoya el proyecto</b><span>Si te es útil, invítanos a un café. Es voluntario.</span><em>Invitar a un café →</em></a>
   </div>
  </div>
@@ -672,9 +782,15 @@ footer p{flex-basis:100%;margin:8px 0 0}
 
 <script>
 'use strict';
+/* T("…"): un texto que pinta el guion. Aquí, en español; generar.py lo cambia en cada idioma. */
+const T = s => s;
+const IDI = document.documentElement.lang;
+/* el selector de idioma: a su carpeta, y se recuerda (localStorage: esta web no usa cookies) */
+(() => { const sel = document.querySelector('[data-idi]'); if (!sel) return; sel.value = IDI;
+  sel.onchange = () => { try { localStorage.setItem('zhIdi', sel.value); } catch (e) {} location.href = sel.value === 'es' ? '/' : '/' + sel.value + '/'; }; })();
 const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dormir = ms => new Promise(r => setTimeout(r, ms));
-const fmt = (n, d) => n.toFixed(d).replace('.', ',');
+const fmt = (n, d) => n.toFixed(d).replace('.', T(","));
 
 /* lo que aparece al bajar */
 const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); } }), { threshold: .15 });
@@ -709,10 +825,10 @@ function escena(id, fn) {
 /* 1 · conectar e inicio */
 escena('m1', async ({ $, t, cuenta, tocar, sinDedo, ir }) => {
   const c = $('[data-n=conecta]'), i = $('[data-n=inicio]'), aro = $('.aro'), txt = $('[data-t]');
-  aro.classList.remove('listo'); txt.textContent = 'Buscando tu ZeroHub…'; ir(i, c);
+  aro.classList.remove('listo'); txt.textContent = T("Buscando tu ZeroHub…"); ir(i, c);
   $('[data-c=soc]').textContent = '0'; $('[data-c=km]').textContent = '0'; $('[data-b=soc]').style.width = '0';
-  await t(1800); txt.textContent = 'Conectando con Mi DSR…';
-  await t(1200); aro.classList.add('listo'); txt.textContent = 'Conectado';
+  await t(1800); txt.textContent = T("Conectando con Mi DSR…");
+  await t(1200); aro.classList.add('listo'); txt.textContent = T("Conectado");
   await t(700); ir(c, i);
   await t(500); $('[data-b=soc]').style.width = '78%';
   cuenta($('[data-c=km]'), 0, 142, 1300); await cuenta($('[data-c=soc]'), 0, 78, 1300);
@@ -729,14 +845,14 @@ escena('m2', async ({ $, $$, t, cuenta, tocar, sinDedo }) => {
   const celdas = $('[data-celdas]');
   if (!celdas.children.length) for (let k = 0; k < 28; k++) celdas.appendChild(document.createElement('i'));
   // empieza en Dashboard
-  $('[data-pag=dash]').style.display = ''; $('[data-pag=bat]').style.display = 'none'; tit.textContent = 'Dashboard';
+  $('[data-pag=dash]').style.display = ''; $('[data-pag=bat]').style.display = 'none'; tit.textContent = T("Dashboard");
   dash.classList.add('act'); bat.classList.remove('act'); [...celdas.children].forEach(c => c.style.height = '0');
   await t(1200); await tocar($('[data-tocar=menu]'));
   menu.classList.add('abre'); pon(dash); sinDedo();
   await t(1500); await tocar(bat);
   dash.classList.remove('act'); pon(bat); bat.classList.add('act');
   await t(650); sinDedo(); menu.classList.remove('abre');
-  $('[data-pag=dash]').style.display = 'none'; $('[data-pag=bat]').style.display = ''; tit.textContent = 'Batería';
+  $('[data-pag=dash]').style.display = 'none'; $('[data-pag=bat]').style.display = ''; tit.textContent = T("Batería");
   await t(350);
   cuenta($('[data-c=soh]'), 0, 94, 1200); cuenta($('[data-c=kwh]'), 0, 13.1, 1200, 1);
   [...celdas.children].forEach((c, k) => { const baja = k === 16; c.classList.toggle('baja', baja);
@@ -756,11 +872,11 @@ escena('m3', async ({ $, t }) => {
   const tramo = async (a, b, ms, pf) => { const t0 = performance.now();
     await new Promise(r => (function f(now) { const k = Math.min(1, (now - t0) / ms); pinta(a + (b - a) * k, pf(k)); k < 1 ? requestAnimationFrame(f) : r(); })(t0)); };
   const r1 = $('[data-r1]'), r2 = $('[data-r2]'), t1 = $('[data-t1]'), t2 = $('[data-t2]');
-  r1.style.borderLeftColor = r2.style.borderLeftColor = '#7CC4FF'; t1.textContent = 'Delante · 14 °C'; t2.textContent = 'Detrás · 15 °C';
+  r1.style.borderLeftColor = r2.style.borderLeftColor = '#7CC4FF'; t1.textContent = T("Delante · 14 °C"); t2.textContent = T("Detrás · 15 °C");
   soc.textContent = '64 %'; km.textContent = '83';
   pinta(0, 0); await t(800);
   await tramo(0, 92, 2600, k => 38 * (1 - k * .55));
-  r1.style.borderLeftColor = r2.style.borderLeftColor = '#5FD38D'; t1.textContent = 'Delante · 31 °C'; t2.textContent = 'Detrás · 34 °C';
+  r1.style.borderLeftColor = r2.style.borderLeftColor = '#5FD38D'; t1.textContent = T("Delante · 31 °C"); t2.textContent = T("Detrás · 34 °C");
   await tramo(92, 96, 2200, () => 14.2 + Math.random());
   soc.textContent = '63 %'; km.textContent = '81';
   await tramo(96, 38, 2200, k => -(4 + 9 * Math.sin(Math.PI * k)));
@@ -812,10 +928,21 @@ escena('m5', async ({ $, t, cuenta }) => {
   const c = $('[data-c=carga]'), b = $('[data-b=carga]'), n = $('[data-noti]');
   n.classList.remove('ve'); c.textContent = '64'; b.style.transition = 'none'; b.style.width = '64%'; b.getBoundingClientRect(); b.style.transition = '';
   await t(900); b.style.transition = 'width 3s linear'; b.style.width = '80%'; await cuenta(c, 64, 80, 3000);
-  $('[data-nt]').textContent = 'Mi DSR, al 80 %'; $('[data-nx]').textContent = 'Sigue cargando. Termina a las 20:05.'; $('[data-nh]').textContent = 'ahora';
+  $('[data-nt]').textContent = T("Mi DSR, al 80 %"); $('[data-nx]').textContent = T("Sigue cargando. Termina a las 21:05."); $('[data-nh]').textContent = T("ahora");
   n.classList.add('ve'); await t(2600); n.classList.remove('ve'); await t(900);
-  $('[data-nt]').textContent = '¿Te has dejado la llave puesta?'; $('[data-nx]').textContent = 'Mi DSR lleva 15 min quieta con la llave puesta.';
+  $('[data-nt]').textContent = T("¿Te has dejado la llave puesta?"); $('[data-nx]').textContent = T("Mi DSR lleva 15 min quieta con la llave puesta.");
   n.classList.add('ve'); await t(3000); n.classList.remove('ve'); await t(1200);
+});
+
+/* 6 · ZeroHub3: la carga sube y, en marcha, la inclinación */
+escena('m6', async ({ $, t, cuenta, ir }) => {
+  const c = $('[data-n=carga]'), m = $('[data-n=marcha]'), b = $('[data-b=c3]'), g = $('[data-incl]'), n = $('[data-incl-n]');
+  ir(m, c); g.style.transform = 'none'; n.textContent = '0°';
+  b.style.transition = 'none'; b.style.width = '54%'; b.getBoundingClientRect(); b.style.transition = 'width 2.6s linear';
+  await t(700); b.style.width = '72%'; await cuenta($('[data-c=c3]'), 54, 72, 2600);
+  await t(1600); ir(c, m);
+  for (const a of [0, -28, 12, 34, -18, 0]) { await t(950); g.style.transform = `rotate(${a}deg)`; n.textContent = Math.abs(a) + '°'; }
+  await t(1400);
 });
 
 /* ¿qué ZeroHub? (tabla de memoria/reference_zero_plataformas_por_anio.md; por AÑO DE MODELO) */
@@ -829,12 +956,15 @@ escena('m5', async ({ $, t, cuenta }) => {
   rango.oninput = () => { anyoT.textContent = rango.value; calcula(); };
   function calcula() {
     if (!elegido) return;
-    const [g2, g3] = M[elegido], a = +rango.value; let r, txt;
-    if (g3 === null) { r = 2; txt = `La ${elegido} es siempre Gen2.`; }
-    else if (g2 === null) { r = a < g3 ? 0 : 3; txt = a < g3 ? `La ${elegido} salió como modelo ${g3}. Revisa el año.` : `La ${elegido} es siempre Gen3.`; }
-    else { r = a >= g3 ? 3 : 2; txt = a >= g3 ? `La ${elegido} es Gen3 desde el modelo ${g3}.` : `La ${elegido} es Gen2 hasta el modelo ${g3 - 1}.`;
-      if (a === g3 || a === g3 - 1) txt += `  Ojo: en ${g3 - 1} y ${g3} se vendieron las dos. Si no tienes claro el año de modelo, mira el enchufe o el VIN.`; }
-    cual.innerHTML = r ? `ZeroHub<b>${r}</b>` : 'Revisa el año';
+    const [g2, g3] = M[elegido], a = +rango.value, m = x => x.replace('{m}', elegido); let r, txt;
+    if (g3 === null) { r = 2; txt = m(T("La {m} es siempre Gen2.")); }
+    else if (g2 === null) { r = a < g3 ? 0 : 3; txt = a < g3 ? m(T("La {m} salió como modelo {a}. Revisa el año.")).replace('{a}', g3) : m(T("La {m} es siempre Gen3.")); }
+    else { r = a >= g3 ? 3 : 2; txt = a >= g3 ? m(T("La {m} es Gen3 desde el modelo {a}.")).replace('{a}', g3) : m(T("La {m} es Gen2 hasta el modelo {a}.")).replace('{a}', g3 - 1);
+      if (a === g3 || a === g3 - 1) txt += '  ' + T("Ojo: en {a} y {b} se vendieron las dos. Si no tienes claro el año de modelo, mira el enchufe o el VIN.").replace('{a}', g3 - 1).replace('{b}', g3); }
+    // lo que da cada uno (Sergio: que los del ZeroHub3 no esperen las celdas una a una ni la velocidad al instante)
+    if (r === 2) txt += '  ' + T("El ZeroHub2 es el más completo: velocidad y potencia al instante, las 28 celdas una a una, perfiles de conducción y Power Tank.");
+    if (r === 3) txt += '  ' + T("El ZeroHub3 te da la batería, la carga con su historial, la inclinación y la WiFi de casa, con ABRP incluido. No enseña la velocidad al instante ni las celdas una a una.");
+    cual.innerHTML = r ? `ZeroHub<b>${r}</b>` : T("Revisa el año");
     por.textContent = txt; cual.classList.remove('salta'); void cual.offsetWidth; cual.classList.add('salta');
   }
 })();
