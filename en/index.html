@@ -353,6 +353,17 @@ h2{font:italic 900 clamp(32px,4.6vw,52px)/1 system-ui;letter-spacing:-.03em;marg
 .paso .g{position:absolute;right:-6px;top:-22px;font:italic 900 120px/1 system-ui;color:var(--tile)}
 .paso h4{position:relative;font:700 20px system-ui;margin:40px 0 8px}
 .paso p{position:relative;color:var(--dim);margin:0}
+/* «A fondo» (Rubén, 2026-12-17): lo que no hace nadie más, en tarjetas con su etiqueta de modelo */
+.fondo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media(max-width:980px){.fondo{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fondo{grid-template-columns:1fr}}
+.fondo .fc{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.fondo .fc.dest{grid-column:span 2;border:1.5px solid var(--pri)}
+@media(max-width:640px){.fondo .fc.dest{grid-column:auto}}
+.fondo h4{font:italic 900 22px/1.1 system-ui;letter-spacing:-.01em;margin:4px 0 0}
+.fondo p{color:var(--dim);margin:0;font-size:16px}
+.fondo .fc.dest h4{font-size:34px}.fondo .fc.dest p{font-size:18px}
+@media(max-width:640px){.fondo .fc.dest h4{font-size:24px}.fondo .fc.dest p{font-size:16px}}
 
 /* preguntas */
 .faq{margin-top:28px;display:grid;gap:10px;max-width:820px}
@@ -653,8 +664,8 @@ footer p{flex-basis:100%;margin:8px 0 0}
     <div class="n">05</div>
     <div class="etqs"><span class="etq z3">My Zero: activated by a ZeroHub3</span></div>
     <h3>Your bike, from your phone's home screen.</h3>
-    <p>Without opening the app: where it is parked, how charging is going and when it will be done. And it warns you about what matters. This is “My Zero”, with your account of the official Zero app: with a ZeroHub3 on that bike it is activated; without one, you get a one-month trial.</p>
-    <ul><li>Widget with a map of where the bike is.</li><li>A notice every 10% of charge and when it is done.</li><li>“You left the key on”.</li><li>Several bikes on the same phone.</li></ul>
+    <p>What never worked well in the Zero app finally works in ours. Without opening the app: where it is parked, how charging is going and when it will be done. And it warns you about what matters. This is “My Zero”, with your account of the official Zero app: with a ZeroHub3 on that bike it is activated; without one, you get a one-month trial.</p>
+    <ul><li>Without touching your Zero account: your password is stored encrypted on your phone, only goes to Zero’s server and we never copy it.</li><li>Widget with a map of where the bike is.</li><li>A notice every 10% of charge and when it is done.</li><li>“You left the key on”.</li><li>Several bikes on the same phone.</li></ul>
    </div>
    <div class="tel" id="m5"><div class="pant">
     <div class="barra"><span>19:12</span><span>5G ▮▮▮</span></div>
@@ -675,6 +686,28 @@ footer p{flex-basis:100%;margin:8px 0 0}
      <div class="noti" data-noti><img src="../img/lince.png" alt=""><div><small data-nh>now</small><b data-nt>My DSR, at 80%</b><span data-nx>Still charging. Done at 21:05.</span></div></div>
     </div>
    </div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= A FONDO (Rubén, 2026-12-17) ======================= -->
+<section id="a-fondo">
+ <div class="ancho">
+  <span class="kicker revela"><span>In depth</span></span>
+  <h2 class="revela">What nobody else does.</h2>
+  <p class="sub revela">Touring on your bike? You’re not alone. We have ridden all over Europe and suffered third-party apps. Thanks to that experience we have been able to build software that truly works with your bike.</p>
+  <div class="fondo">
+   <div class="fc revela dest"><div class="etqs"><span class="etq">The app, with both</span></div><h4>No route planner works better with your Zero.</h4><p>Other planners calculate with a brochure Zero. Ours calculates with yours: with your bike’s real SOC, with what it has learned about your battery and with the way you ride. And it corrects itself as you ride.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">The app, with both</span></div><h4>Range anxiety? Relax.</h4><p>Home is 50 km away and you are not sure you will make it with this percentage… ZeroHub learns how you ride and, if you would not make it, tells you what speed to ride at to get there without being stranded: “Slow down to 90 km/h to reach Home with 8 %”.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">The app, with both</span></div><h4>Real range, even with SOC jumping.</h4><p>Some batteries drop their percentage in jumps. The Map learns from your rides how much your SOC really falls depending on battery temperature and the power you ask for, adds the hills and the forecast wind, and a jump doesn’t fool it.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">The app, with both</span></div><h4>Tired of jumping between a thousand apps to find a charger?</h4><p>No more headaches: ZeroHub finds the nearest charger on your route, with its opening hours if it belongs to a supermarket or is private, and tells you how much battery you will arrive with.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">The app, with both</span></div><h4>Bored of riding from A to B?</h4><p>Got 20 minutes to spare and spot some hills on the map? Draw with your finger where you would like to ride and the Map turns it into a route you can navigate, with its “% on arrival”. A mini getaway inside your routine. It also opens GPX routes and the places you share from Google Maps.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">ZeroHub2 and ZeroHub3</span></div><h4>Getting fewer kilometres every time?</h4><p>If you have had your bike for a while and notice it goes less far every time, with ZeroHub you analyse your battery and find out its state of health.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">ZeroHub2 only</span></div><h4>It protects the battery when it is full.</h4><p>With the battery very full, or cold, strong regenerative braking pushes too much current into it. The ZeroHub2 limits it automatically above the percentage you choose and gives it back as soon as it drops. You see it on the widget.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">ZeroHub2 and ZeroHub3</span></div><h4>Telemetry of every ride.</h4><p>Your rides are recorded on your phone: charts to go over them, export to CSV and, if you fit an SD card, logging on the ZeroHub too.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">ZeroHub2 only</span></div><h4>Up to 20 profiles, set up your way.</h4><p>In each profile you set the maximum torque and power, the top speed, the engine braking when you roll off, the regenerative braking with the brake and when changing direction, and how fast each one comes in and fades out. You switch them on the move and share them with others.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">ZeroHub2 only</span></div><h4>Your tyre temperature, from the pressure.</h4><p>A valve-cap sensor can’t feel the heat of the rubber. The ZeroHub2 estimates it from tiny pressure changes while you ride: the air expands as it warms up and gives away the temperature of the tread.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">ZeroHub2 only</span></div><h4>More battery, with third-party packs.</h4><p>Add up to two extra batteries with an ANT BMS (Power Tank). The ZeroHub2 watches them cell by cell, joins them to the bike’s battery only when the voltages match, and lets you manage their charging, discharging and balancing.</p></div>
   </div>
  </div>
 </section>

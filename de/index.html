@@ -353,6 +353,17 @@ h2{font:italic 900 clamp(32px,4.6vw,52px)/1 system-ui;letter-spacing:-.03em;marg
 .paso .g{position:absolute;right:-6px;top:-22px;font:italic 900 120px/1 system-ui;color:var(--tile)}
 .paso h4{position:relative;font:700 20px system-ui;margin:40px 0 8px}
 .paso p{position:relative;color:var(--dim);margin:0}
+/* «A fondo» (Rubén, 2026-12-17): lo que no hace nadie más, en tarjetas con su etiqueta de modelo */
+.fondo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media(max-width:980px){.fondo{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fondo{grid-template-columns:1fr}}
+.fondo .fc{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.fondo .fc.dest{grid-column:span 2;border:1.5px solid var(--pri)}
+@media(max-width:640px){.fondo .fc.dest{grid-column:auto}}
+.fondo h4{font:italic 900 22px/1.1 system-ui;letter-spacing:-.01em;margin:4px 0 0}
+.fondo p{color:var(--dim);margin:0;font-size:16px}
+.fondo .fc.dest h4{font-size:34px}.fondo .fc.dest p{font-size:18px}
+@media(max-width:640px){.fondo .fc.dest h4{font-size:24px}.fondo .fc.dest p{font-size:16px}}
 
 /* preguntas */
 .faq{margin-top:28px;display:grid;gap:10px;max-width:820px}
@@ -653,8 +664,8 @@ footer p{flex-basis:100%;margin:8px 0 0}
     <div class="n">05</div>
     <div class="etqs"><span class="etq z3">Meine Zero: wird mit einem ZeroHub3 freigeschaltet</span></div>
     <h3>Dein Motorrad, direkt auf dem Startbildschirm.</h3>
-    <p>Ohne die App zu öffnen: wo sie geparkt ist, wie das Laden läuft und wann es fertig ist. Und sie meldet sich, wenn etwas wichtig ist. Das ist „Meine Zero“, mit deinem Konto der offiziellen Zero-App: Mit einem ZeroHub3 an diesem Motorrad wird sie freigeschaltet; ohne ihn hast du einen Monat zum Testen.</p>
-    <ul><li>Widget mit der Karte, wo das Motorrad steht.</li><li>Meldung alle 10 % Ladung und wenn es fertig ist.</li><li>„Du hast den Schlüssel stecken lassen“.</li><li>Mehrere Motorräder auf demselben Handy.</li></ul>
+    <p>Was in der Zero-App nie richtig funktioniert hat, funktioniert endlich in unserer. Ohne die App zu öffnen: wo sie geparkt ist, wie das Laden läuft und wann es fertig ist. Und sie meldet sich, wenn etwas wichtig ist. Das ist „Meine Zero“, mit deinem Konto der offiziellen Zero-App: Mit einem ZeroHub3 an diesem Motorrad wird sie freigeschaltet; ohne ihn hast du einen Monat zum Testen.</p>
+    <ul><li>Ohne dein Zero-Konto anzufassen: Dein Passwort bleibt verschlüsselt auf deinem Handy, geht nur an den Server von Zero und wir kopieren es nicht.</li><li>Widget mit der Karte, wo das Motorrad steht.</li><li>Meldung alle 10 % Ladung und wenn es fertig ist.</li><li>„Du hast den Schlüssel stecken lassen“.</li><li>Mehrere Motorräder auf demselben Handy.</li></ul>
    </div>
    <div class="tel" id="m5"><div class="pant">
     <div class="barra"><span>19:12</span><span>5G ▮▮▮</span></div>
@@ -675,6 +686,28 @@ footer p{flex-basis:100%;margin:8px 0 0}
      <div class="noti" data-noti><img src="../img/lince.png" alt=""><div><small data-nh>jetzt</small><b data-nt>Meine DSR, bei 80 %</b><span data-nx>Lädt weiter. Fertig um 21:05.</span></div></div>
     </div>
    </div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= A FONDO (Rubén, 2026-12-17) ======================= -->
+<section id="a-fondo">
+ <div class="ancho">
+  <span class="kicker revela"><span>Im Detail</span></span>
+  <h2 class="revela">Was sonst keiner kann.</h2>
+  <p class="sub revela">Mit dem Motorrad auf Reisen? Du bist nicht allein. Wir sind durch ganz Europa gefahren und haben unter den Apps von Drittanbietern gelitten. Dank dieser Erfahrung konnten wir eine Software entwickeln, die wirklich mit deinem Motorrad zusammenarbeitet.</p>
+  <div class="fondo">
+   <div class="fc revela dest"><div class="etqs"><span class="etq">Die App, mit beiden</span></div><h4>Kein Routenplaner arbeitet besser mit deiner Zero zusammen.</h4><p>Andere Planer rechnen mit einer Zero aus dem Katalog. Unserer rechnet mit deiner: mit dem echten SOC deines Motorrads, mit dem, was er über deine Batterie gelernt hat, und mit deiner Fahrweise. Und er korrigiert sich während der Fahrt von selbst.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">Die App, mit beiden</span></div><h4>Reichweitenangst? Ganz ruhig.</h4><p>Zuhause ist 50 km entfernt und du weißt nicht, ob du es mit diesem Akkustand schaffst … ZeroHub lernt deine Fahrweise und sagt dir, wenn es knapp wird, wie schnell du fahren musst, um ohne Liegenbleiben anzukommen: „Reduziere auf 90 km/h, um mit 8 % nach Hause zu kommen“.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">Die App, mit beiden</span></div><h4>Echte Reichweite, auch bei SOC-Sprüngen.</h4><p>Bei manchen Batterien fällt der Prozentwert in Sprüngen. Die Karte lernt aus deinen Fahrten, wie stark dein SOC wirklich sinkt, abhängig von der Batterietemperatur und der abgerufenen Leistung, rechnet Steigungen und den vorhergesagten Wind ein, und ein Sprung täuscht sie nicht.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">Die App, mit beiden</span></div><h4>Genug davon, zwischen tausend Apps nach einer Ladesäule zu suchen?</h4><p>Schluss mit dem Kopfzerbrechen: ZeroHub findet die nächste Ladesäule auf deiner Route, mit ihren Öffnungszeiten, wenn sie zu einem Supermarkt gehört oder privat ist, und sagt dir, mit wie viel Akku du ankommst.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">Die App, mit beiden</span></div><h4>Keine Lust mehr, nur von A nach B zu fahren?</h4><p>Du hast 20 Minuten übrig und siehst ein paar Hügel auf der Karte? Zeichne mit dem Finger, wo du gern langfahren würdest, und die Karte macht daraus eine Route zum Navigieren, mit ihrem „% bei Ankunft“. Ein kleiner Ausflug mitten im Alltag. Sie öffnet auch GPX-Routen und Orte, die du aus Google Maps teilst.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">ZeroHub2 und ZeroHub3</span></div><h4>Schafft sie immer weniger Kilometer?</h4><p>Wenn du dein Motorrad schon eine Weile hast und merkst, dass es immer weniger weit kommt, analysierst du mit ZeroHub deine Batterie und weißt, wie es um ihre Gesundheit steht.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Nur ZeroHub2</span></div><h4>Er schützt die Batterie, wenn sie voll ist.</h4><p>Ist die Batterie sehr voll oder kalt, schickt eine starke Rekuperation zu viel Strom hinein. Der ZeroHub2 begrenzt sie von selbst oberhalb des Prozentwerts, den du wählst, und gibt sie wieder frei, sobald er sinkt. Du siehst es im Widget.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">ZeroHub2 und ZeroHub3</span></div><h4>Telemetrie jeder Fahrt.</h4><p>Deine Fahrten werden auf dem Handy aufgezeichnet: Diagramme zum Nachschauen, Export als CSV und, wenn du eine SD-Karte einsetzt, Aufzeichnung auch im ZeroHub.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Nur ZeroHub2</span></div><h4>Bis zu 20 Profile, so eingestellt, wie du willst.</h4><p>In jedem Profil stellst du das maximale Drehmoment und die maximale Leistung ein, die Höchstgeschwindigkeit, die Motorbremse beim Gaswegnehmen, die Rekuperation beim Bremsen und beim Richtungswechsel und wie schnell jede davon einsetzt und nachlässt. Du wechselst sie während der Fahrt und teilst sie mit anderen.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Nur ZeroHub2</span></div><h4>Die Temperatur deiner Reifen, über den Druck.</h4><p>Ein Ventilkappen-Sensor spürt die Wärme des Gummis nicht. Der ZeroHub2 schätzt sie aus winzigen Druckänderungen während der Fahrt: Die Luft dehnt sich beim Erwärmen aus und verrät die Temperatur der Lauffläche.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Nur ZeroHub2</span></div><h4>Mehr Batterie, mit Packs von Drittanbietern.</h4><p>Füge bis zu zwei zusätzliche Batterien mit ANT-BMS hinzu (Power Tank). Der ZeroHub2 überwacht sie Zelle für Zelle, verbindet sie nur dann mit der Batterie des Motorrads, wenn die Spannungen passen, und lässt dich Laden, Entladen und Balancing steuern.</p></div>
   </div>
  </div>
 </section>

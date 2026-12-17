@@ -353,6 +353,17 @@ h2{font:italic 900 clamp(32px,4.6vw,52px)/1 system-ui;letter-spacing:-.03em;marg
 .paso .g{position:absolute;right:-6px;top:-22px;font:italic 900 120px/1 system-ui;color:var(--tile)}
 .paso h4{position:relative;font:700 20px system-ui;margin:40px 0 8px}
 .paso p{position:relative;color:var(--dim);margin:0}
+/* «A fondo» (Rubén, 2026-12-17): lo que no hace nadie más, en tarjetas con su etiqueta de modelo */
+.fondo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media(max-width:980px){.fondo{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fondo{grid-template-columns:1fr}}
+.fondo .fc{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.fondo .fc.dest{grid-column:span 2;border:1.5px solid var(--pri)}
+@media(max-width:640px){.fondo .fc.dest{grid-column:auto}}
+.fondo h4{font:italic 900 22px/1.1 system-ui;letter-spacing:-.01em;margin:4px 0 0}
+.fondo p{color:var(--dim);margin:0;font-size:16px}
+.fondo .fc.dest h4{font-size:34px}.fondo .fc.dest p{font-size:18px}
+@media(max-width:640px){.fondo .fc.dest h4{font-size:24px}.fondo .fc.dest p{font-size:16px}}
 
 /* preguntas */
 .faq{margin-top:28px;display:grid;gap:10px;max-width:820px}
@@ -653,8 +664,8 @@ footer p{flex-basis:100%;margin:8px 0 0}
     <div class="n">05</div>
     <div class="etqs"><span class="etq z3">La mia Zero: si attiva con uno ZeroHub3</span></div>
     <h3>La tua moto, dalla schermata home del telefono.</h3>
-    <p>Senza aprire l'app: dov'è parcheggiata, come va la ricarica e quando finisce. E ti avvisa di quello che conta. È «La mia Zero», con il tuo account dell'app ufficiale Zero: con uno ZeroHub3 su quella moto si attiva; senza, hai un mese di prova.</p>
-    <ul><li>Widget con la mappa di dove si trova la moto.</li><li>Un avviso ogni 10 % di ricarica e quando finisce.</li><li>«Hai lasciato la chiave inserita».</li><li>Più moto sullo stesso telefono.</li></ul>
+    <p>Quello che non ha mai funzionato bene nell’app di Zero finalmente funziona nella nostra. Senza aprire l'app: dov'è parcheggiata, come va la ricarica e quando finisce. E ti avvisa di quello che conta. È «La mia Zero», con il tuo account dell'app ufficiale Zero: con uno ZeroHub3 su quella moto si attiva; senza, hai un mese di prova.</p>
+    <ul><li>Senza toccare il tuo account Zero: la password resta cifrata sul tuo telefono, va solo al server di Zero e non la copiamo.</li><li>Widget con la mappa di dove si trova la moto.</li><li>Un avviso ogni 10 % di ricarica e quando finisce.</li><li>«Hai lasciato la chiave inserita».</li><li>Più moto sullo stesso telefono.</li></ul>
    </div>
    <div class="tel" id="m5"><div class="pant">
     <div class="barra"><span>19:12</span><span>5G ▮▮▮</span></div>
@@ -675,6 +686,28 @@ footer p{flex-basis:100%;margin:8px 0 0}
      <div class="noti" data-noti><img src="../img/lince.png" alt=""><div><small data-nh>ora</small><b data-nt>La mia DSR, all'80 %</b><span data-nx>Sta ancora caricando. Finisce alle 21:05.</span></div></div>
     </div>
    </div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= A FONDO (Rubén, 2026-12-17) ======================= -->
+<section id="a-fondo">
+ <div class="ancho">
+  <span class="kicker revela"><span>Nel dettaglio</span></span>
+  <h2 class="revela">Quello che non fa nessun altro.</h2>
+  <p class="sub revela">Viaggi in moto? Non sei solo. Abbiamo girato tutta l’Europa e abbiamo sofferto le app di terzi. Grazie a questa esperienza abbiamo potuto creare un software che si integra davvero con la tua moto.</p>
+  <div class="fondo">
+   <div class="fc revela dest"><div class="etqs"><span class="etq">L'app, con tutti e due</span></div><h4>Nessun pianificatore di percorsi si integra meglio con la tua Zero.</h4><p>Gli altri pianificatori calcolano con una Zero da catalogo. Il nostro calcola con la tua: con il SOC reale della tua moto, con quello che ha imparato dalla tua batteria e con il tuo modo di guidare. E si corregge da solo mentre guidi.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">L'app, con tutti e due</span></div><h4>Ansia da autonomia? Tranquillo.</h4><p>Casa a 50 km e non sai se ci arrivi con questa percentuale… ZeroHub impara il tuo modo di guidare e, se non ci arriveresti, ti dice a che velocità devi andare per arrivare senza restare a piedi: «Rallenta a 90 km/h per arrivare a Casa con l’8 %».</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">L'app, con tutti e due</span></div><h4>Autonomia vera, anche con il SOC jumping.</h4><p>Ci sono batterie la cui percentuale scende a salti. La Mappa impara dai tuoi viaggi quanto cala davvero il tuo SOC in base alla temperatura della batteria e alla potenza che chiedi, aggiunge le salite e il vento previsto, e un salto non la inganna.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">L'app, con tutti e due</span></div><h4>Stanco di saltare tra mille app per trovare una colonnina?</h4><p>Basta mal di testa: ZeroHub ti trova la colonnina più vicina sul tuo percorso, con i suoi orari se è di un supermercato o privata, e ti dice con quanta batteria arrivi.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">L'app, con tutti e due</span></div><h4>Stanco di andare dal punto A al punto B?</h4><p>Hai 20 minuti in più e vedi qualche collina sulla mappa? Disegna con il dito dove ti piacerebbe passare e la Mappa lo trasforma in un percorso da navigare, con la sua «% all’arrivo». Una mini fuga dentro la tua routine. Apre anche i percorsi GPX e i luoghi che condividi da Google Maps.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">ZeroHub2 e ZeroHub3</span></div><h4>Fa sempre meno chilometri?</h4><p>Se hai la tua moto da un po’ e noti che arriva sempre meno lontano, con ZeroHub analizzi la tua batteria e sai in che stato di salute si trova.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Solo ZeroHub2</span></div><h4>Protegge la batteria quando è piena.</h4><p>Con la batteria molto carica, o fredda, una frenata rigenerativa forte le manda troppa corrente. Lo ZeroHub2 la limita da solo sopra la percentuale che scegli e la restituisce appena scende. Lo vedi nel widget.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq">ZeroHub2 e ZeroHub3</span></div><h4>La telemetria di ogni viaggio.</h4><p>I tuoi viaggi restano registrati sul telefono: grafici per rivederli, esportazione in CSV e, se metti una scheda SD, registrazione anche sullo ZeroHub.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Solo ZeroHub2</span></div><h4>Fino a 20 profili, regolati come vuoi tu.</h4><p>In ogni profilo regoli la coppia e la potenza massima, la velocità massima, il freno motore quando chiudi il gas, la frenata rigenerativa con il freno e al cambio di direzione, e quanto velocemente ognuna entra ed esce. Li cambi in marcia e li condividi con altri.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Solo ZeroHub2</span></div><h4>La temperatura delle tue gomme, dalla pressione.</h4><p>Un sensore sulla valvola non sente il calore della gomma. Lo ZeroHub2 la stima dalle minime variazioni di pressione mentre guidi: l’aria si espande scaldandosi e rivela la temperatura del battistrada.</p></div>
+   <div class="fc revela"><div class="etqs"><span class="etq z2">Solo ZeroHub2</span></div><h4>Più batteria, con pacchi di terzi.</h4><p>Aggiungi fino a due batterie extra con BMS ANT (Power Tank). Lo ZeroHub2 le controlla cella per cella, le collega alla batteria della moto solo quando le tensioni coincidono e ti lascia gestire carica, scarica e bilanciamento.</p></div>
   </div>
  </div>
 </section>
